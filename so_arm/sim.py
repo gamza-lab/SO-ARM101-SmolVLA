@@ -359,15 +359,19 @@ class SOArmSim(SOArmBase):
         if settle:
             self._step_physics(40)
 
-    def sim_randomize_cubes(self, seed: "Optional[int | np.random.Generator]" = None) -> Dict[str, Tuple[float, float, float]]:
-        """[시뮬레이션 전용] 빨강/파랑/초록 큐브를 좌/중/우 3개 작업 슬롯에 무작위 순열 + ±1.5cm 지터로 배치합니다."""
+    def sim_randomize_cubes(
+        self,
+        seed: "Optional[int | np.random.Generator]" = None,
+        shuffle_slots: bool = False,
+    ) -> Dict[str, Tuple[float, float, float]]:
+        """[시뮬레이션 전용] 빨강(좌)/파랑(중)/초록(우) 큐브를 각 구역에 ±1.5cm 지터로 배치합니다."""
         rng = np.random.default_rng(seed)
         slots = [(0.185, 0.115), (0.215, 0.045), (0.240, -0.025)]
         jitter = 0.015
-        perm = rng.permutation(len(slots))
+        order = rng.permutation(len(slots)) if shuffle_slots else np.arange(len(slots))
         result: Dict[str, Tuple[float, float, float]] = {}
 
-        for name, slot_idx in zip(("red_cube", "blue_cube", "green_cube"), perm):
+        for name, slot_idx in zip(("red_cube", "blue_cube", "green_cube"), order):
             body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, name)
             if body_id < 0:
                 continue
@@ -375,7 +379,6 @@ class SOArmSim(SOArmBase):
             cand = np.array(
                 [sx + rng.uniform(-jitter, jitter), sy + rng.uniform(-jitter, jitter), 0.014]
             )
-            # 3개를 모두 옮긴 뒤 한 번에 안정화 (하나씩 물리를 진행하면 큐브끼리 겹쳐 튕겨 나감)
             self.sim_set_object_pos(name, cand, settle=False)
             result[name] = (float(cand[0]), float(cand[1]), float(cand[2]))
         self._step_physics(40)
