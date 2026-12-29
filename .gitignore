@@ -1,0 +1,32 @@
+# Python / Virtual Environments
+.venv/
+pretrain/.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local caches & large generated artifacts (uploaded to Hugging Face instead of GitHub)
+data_cache/
+outputs/
+weight/
+pretrain/data/
+pretrain/outputs/
+*.zip
+*.mp4
+*.parquet
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# 강의자용 자료 (pretrain은 나중에 강의자 버전에 넣음)
+/ppt/
+/PPT_DRAFT.md
+/PPT_OUTLINE.md
+/pretrain/
+
+# 모델 가중치 / 비밀 값
+*.safetensors
+*.pt
+.env

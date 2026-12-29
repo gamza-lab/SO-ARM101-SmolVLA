@@ -1,0 +1,12 @@
+# [로컬 PC 기본 설치] MuJoCo + SO-101 실습 및 데이터셋 확인 (가볍고 빠름)
+mujoco>=3.2.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+pillow>=10.0.0
+huggingface_hub>=0.25.0
+ipykernel>=6.29.0
+
+# [로컬 CPU 추론용 추가 설치 — Colab에서 학습한 SmolVLA 체크포인트 실행 시]
+# CUDA(2.5GB) 대신 가벼운 CPU 전용 PyTorch(~200MB)를 설치하세요:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   pip install "lerobot[smolvla]"

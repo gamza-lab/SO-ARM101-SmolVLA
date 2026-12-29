@@ -1,0 +1,68 @@
+<!--
+Official SO-101 Pick & Place Scene (placed beside official so101_new_calib_camera.xml)
+- Includes the UNMODIFIED official TheRobotStudio/SO-ARM100 MJCF: so101_new_calib_camera.xml
+- Adds tabletop, colored cubes, basket, and overhead camera (top_cam).
+-->
+<mujoco model="so101_official_pick_place">
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <include file="so101_new_calib_camera.xml"/>
+
+  <visual>
+    <headlight diffuse="0.48 0.48 0.48" ambient="0.28 0.28 0.28" specular="0.12 0.12 0.12"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="140" elevation="-28"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.88 0.92 0.97" rgb2="0.65 0.75 0.88" width="512" height="512"/>
+    <texture name="table_grid" type="2d" builtin="checker" rgb1="0.90 0.87 0.82" rgb2="0.84 0.80 0.74" width="512" height="512"/>
+    <material name="table_mat" texture="table_grid" texrepeat="10 10" reflectance="0.05"/>
+    <material name="red_mat" rgba="0.88 0.15 0.15 1"/>
+    <material name="blue_mat" rgba="0.14 0.42 0.88 1"/>
+    <material name="green_mat" rgba="0.14 0.72 0.30 1"/>
+    <material name="basket_mat" rgba="0.22 0.25 0.30 1"/>
+    <material name="zone_mat" rgba="0.90 0.90 0.92 0.7"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.25 0.0 1.2" dir="0 0 -1" diffuse="0.52 0.52 0.52" castshadow="true"/>
+
+    <!-- Overhead camera framed on the 3 cube slots and basket -->
+    <camera name="top_cam" pos="0.475 -0.033 0.41" xyaxes="0 1 0 -0.82 0 0.57" fovy="42"/>
+
+    <!-- Tabletop surface at Z = 0 -->
+    <geom name="table" type="plane" size="0.8 0.8 0.05" material="table_mat" friction="1.0 0.01 0.001"/>
+
+    <!-- Target zone visual marker -->
+    <geom name="target_zone_marker" type="box" size="0.055 0.055 0.0005" pos="0.19 -0.15 0.0005"
+          material="zone_mat" contype="0" conaffinity="0"/>
+
+    <!-- Basket (4 low walls around (0.19, -0.15)) -->
+    <body name="basket" pos="0.19 -0.15 0">
+      <geom name="basket_wall_front" type="box" size="0.004 0.055 0.016" pos="0.055 0 0.016" material="basket_mat"/>
+      <geom name="basket_wall_back"  type="box" size="0.004 0.055 0.016" pos="-0.055 0 0.016" material="basket_mat"/>
+      <geom name="basket_wall_left"  type="box" size="0.055 0.004 0.016" pos="0 0.055 0.016" material="basket_mat"/>
+      <geom name="basket_wall_right" type="box" size="0.055 0.004 0.016" pos="0 -0.055 0.016" material="basket_mat"/>
+    </body>
+
+    <!-- Graspable Cubes (2.6 cm side length, tuned for official SO-101 hinged jaw) -->
+    <body name="red_cube" pos="0.22 0.07 0.014">
+      <freejoint name="red_cube_joint"/>
+      <geom name="red_cube_geom" type="box" size="0.013 0.013 0.013" mass="0.025"
+            material="red_mat" condim="6" friction="2.2 0.03 0.003" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    </body>
+
+    <body name="blue_cube" pos="0.17 0.14 0.014">
+      <freejoint name="blue_cube_joint"/>
+      <geom name="blue_cube_geom" type="box" size="0.013 0.013 0.013" mass="0.025"
+            material="blue_mat" condim="6" friction="2.2 0.03 0.003" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    </body>
+
+    <body name="green_cube" pos="0.26 -0.02 0.014">
+      <freejoint name="green_cube_joint"/>
+      <geom name="green_cube_geom" type="box" size="0.013 0.013 0.013" mass="0.025"
+            material="green_mat" condim="6" friction="2.2 0.03 0.003" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>
